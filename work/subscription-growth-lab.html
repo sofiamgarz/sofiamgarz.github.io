@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription growth lab | Sofía Muñiz Garzón</title>
+<meta name="description" content="Organic pays back in 0.9 months; paid social never does.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Subscription growth lab | Sofía Muñiz Garzón">
+<meta property="og:description" content="Organic pays back in 0.9 months; paid social never does.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/subscription-growth-lab.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/subscription-growth-lab.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Product & growth</p>
+  <h1 class="pg__title" style="view-transition-name:t-subscription-growth-lab">Subscription growth lab</h1>
+  <p class="pg__stack mono">Python · Docker · GitHub Actions</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="4.28" data-dec="2">4.28</span><small>×</small></div>
+    <div><p class="biglabel">LTV/CAC for the organic channel over 24 months. Search ads sit at 1.12 and paid social at 0.74: one channel never earns back what it costs.</p><div class="chips"><span class="chip">18 tests</span><span class="chip">0 runtime dependencies</span><span class="chip">CI on every push</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">For a consumer subscription app, which acquisition channels actually pay for themselves, how far can the paywall price move, and when does an A/B test lie?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">A zero-dependency Python suite: retention fitted three ways (shifted Beta-Geometric, Weibull and geometric), channel economics with LTV/CAC and CAC payback, a pricing sweep with an exact breakeven elasticity, and an experimentation engine with a Pearson chi-squared SRM guardrail, CUPED variance reduction and Lan-DeMets O’Brien-Fleming sequential testing, running on normal, chi-squared and t-distribution code written from scratch.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">Organic pays back in 0.9 months (4.28× LTV/CAC at 24 months) and search barely does (1.12×, 17.9 months); paid social never does (0.74×). A +20% price rise breaks even only if churn elasticity is worse than −1.06. The engine blocks a +9.8% “win” caused by sample-ratio mismatch (p = 6.2×10⁻⁵); CUPED cuts variance by 46.9% and turns an inconclusive paywall test into a shippable one (p = 0.019 against 0.062); and 14 daily peeks turn a 5% test into 22% false positives, while sequential testing holds it at 1.5% across 2,000 A/A runs.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">The product, cohorts and channels are synthetic archetypes calibrated to public benchmarks, not a real app’s logs. CUPED assumes a pre-experiment metric exists, and sequential testing assumes you look only at the planned times. The elasticity comes from a model sweep, not a measured demand curve, and the simulator assumes the treatment effect is stationary.</p></section>
+  
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/growth-retention.svg" alt="Retention fitted three ways and CAC payback per channel: organic in under a month, paid social never." loading="eager"></div><figcaption>Retention fitted three ways and CAC payback per channel: organic in under a month, paid social never.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/growth-cuped.svg" alt="CUPED cuts the paywall experiment’s variance by 46.9% and its read time almost in half." loading="lazy"></div><figcaption>CUPED cuts the paywall experiment’s variance by 46.9% and its read time almost in half.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/growth-peeking.svg" alt="False positives across 2,000 A/A runs: naive daily peeking against O’Brien-Fleming sequential boundaries." loading="lazy"></div><figcaption>False positives across 2,000 A/A runs: naive daily peeking against O’Brien-Fleming sequential boundaries.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/growth-pricing.svg" alt="Net LTV per installer against price for several churn elasticities; +20% breaks even only past −1.06." loading="lazy"></div><figcaption>Net LTV per installer against price for several churn elasticities; +20% breaks even only past −1.06.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/subscription-growth-lab">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="saas-ma-leverage-simulator.html"><small>Next project</small><b style="view-transition-name:t-saas-ma-leverage-simulator">SaaS M&A and leverage simulator</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

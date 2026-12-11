@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de adquisiciones | Sofía Muñiz Garzón</title>
+<meta name="description" content="Eventbrite costó 599 M$, no 500 M$.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Análisis de adquisiciones | Sofía Muñiz Garzón">
+<meta property="og:description" content="Eventbrite costó 599 M$, no 500 M$.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="alternate" hreflang="en" href="../../work/acquisition-teardown.html">
+<link rel="preload" href="../../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Destacados</a><a href="../projects.html">Todos los proyectos</a><a href="../about.html">Sobre mí</a></nav>
+    <a class="lang" href="../../work/acquisition-teardown.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Contacto</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Destacados</a>
+  <p class="kicker mono" style="margin-top:34px">Finanzas</p>
+  <h1 class="pg__title" style="view-transition-name:t-acquisition-teardown">Análisis de adquisiciones</h1>
+  <p class="pg__stack mono">Python · SEC EDGAR · solo librería estándar</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="599" data-dec="0">599</span><small> M$</small></div>
+    <div><p class="biglabel">El coste real de Eventbrite, frente a un precio oficial de 500 M$. Unos 300 M$ de su caja se debían a los organizadores de eventos.</p><div class="chips"><span class="chip">61 tests</span><span class="chip">0 dependencias externas</span><span class="chip">CI en cada push</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">La pregunta</div><p class="sec__q">¿Cuánto pagó realmente Bending Spoons por Brightcove, Vimeo y Eventbrite, hasta dónde tienen que llegar los recortes de costes para recuperarlo y qué empresa cotizada apunta a ser el próximo objetivo?</p></section><section class="sec" data-reveal><div class="sec__l">El método</div><p class="sec__p">Un pipeline que pasa de los informes 10-K de la SEC a estados financieros limpios, un puente hasta el Enterprise Value, un solver en forma cerrada del recorte de costes que recupera el precio, sensibilidades exactas, un Monte Carlo de 2.000 simulaciones y un filtro de unas 3.800 empresas cotizadas en EE. UU. Solo usa la librería estándar de Python, incluidos los gráficos y el solver de la TIR.</p></section><section class="sec" data-reveal><div class="sec__l">El resultado</div><p class="sec__p">Eventbrite costó 599,4 M$, cerca de un 20 % más que su precio oficial de 500 M$, porque 300 M$ de su caja pertenecían a los organizadores de eventos. Si la remuneración en acciones se cuenta como coste, su margen “ajustado” de +5,8 % pasa a −9,5 %. Para recuperar la inversión en siete años hace falta un recorte igual de costes del 59 % en Vimeo y del 52 % en Eventbrite, y con recortes moderados solo alrededor del 2 % de los escenarios simulados de Vimeo lo consiguen.</p></section><section class="sec" data-reveal><div class="sec__l">Los límites</div><p class="sec__p">Los escenarios de recorte son supuestos míos, no los planes del comprador. Es una foto de un solo año, sin capital circulante ni elasticidad de precios por cliente, y el filtro de mercado es una clasificación, no una predicción.</p></section>
+  <section class="sec sec--try" data-reveal><div class="sec__l">Pruébalo</div>
+  <div class="calc" data-calc>
+    <script type="application/json">{"lang": "es", "deals": [{"key": "vimeo", "name": "Vimeo", "year": 2024, "revenue": 417006000.0, "gross_profit": 326275000.0, "opex": 305846000.0, "addback": 0.0, "ev": 1054724000.0, "equity": 1380000000.0, "fcf_base": 56639000.0}, {"key": "brightcove", "name": "Brightcove", "year": 2023, "revenue": 201187000.0, "gross_profit": 123834000.0, "opex": 145168000.0, "addback": 3604000.0, "ev": 214385000.0, "equity": 233000000.0, "fcf_base": -11145000.0}, {"key": "eventbrite", "name": "Eventbrite", "year": 2024, "revenue": 325068000.0, "gross_profit": 226563000.0, "opex": 257356000.0, "addback": 8300000.0, "ev": 599403000.0, "equity": 500000000.0, "fcf_base": 27298000.0}], "t": {"label": "Pruébalo", "intro": "Elige una operación y mueve las palancas. Es el mismo modelo del repositorio: cifras del 10-K del año base, la remuneración en acciones cuenta como coste y un 25 % de impuestos.", "cut": "Recorte igual en I+D, ventas y marketing y gastos generales", "rev": "Cambio de ingresos tras la compra", "price": "Precio pagado por el capital", "headline": "precio oficial", "base": "Año base", "revenue": "ingresos", "ev": "Enterprise Value", "margin": "Margen operativo", "fcf": "Caja libre al año", "payback": "Recuperación", "irr": "TIR a 7 años", "need": "Recorte necesario para recuperar en 7 años", "never": "nunca", "unreachable": "inalcanzable", "none": "ninguno", "noirr": "sin TIR", "years": "años", "target": "objetivo: 7 años", "reset": "Restablecer", "note": "Recuperación = Enterprise Value ÷ caja libre anual. TIR: se paga el Enterprise Value hoy; la caja libre pasa del año base al nuevo nivel en 2 años; el negocio se vende al cabo de 7 años por 12 veces su caja libre. Es ilustrativo, no el plan de Bending Spoons."}}</script>
+    <p class="calc__intro">Elige una operación y mueve las palancas. Es el mismo modelo del repositorio: cifras del 10-K del año base, la remuneración en acciones cuenta como coste y un 25 % de impuestos.</p>
+    <div class="calc__tabs" role="group"><button type="button" class="chip" data-deal="vimeo" aria-pressed="false">Vimeo</button><button type="button" class="chip" data-deal="brightcove" aria-pressed="false">Brightcove</button><button type="button" class="chip" data-deal="eventbrite" aria-pressed="false">Eventbrite</button><button type="button" class="calc__reset mono" data-reset>Restablecer</button></div>
+    <p class="calc__base mono" data-o="base"></p>
+    <div class="calc__grid">
+      <div class="calc__ctl"><label class="calc__s"><span class="calc__sl">Recorte igual en I+D, ventas y marketing y gastos generales<output class="mono" data-o="cut"></output></span><input type="range" name="cut" min="0" max="80" step="1" value="40"></label><label class="calc__s"><span class="calc__sl">Cambio de ingresos tras la compra<output class="mono" data-o="rev"></output></span><input type="range" name="rev" min="-30" max="30" step="1" value="0"></label><label class="calc__s"><span class="calc__sl">Precio pagado por el capital<output class="mono" data-o="price"></output></span><input type="range" name="price" min="50" max="150" step="1" value="100"></label></div>
+      <dl class="calc__res"><div class="calc__k calc__k--big"><dt>Recuperación</dt><dd class="mono" data-o="payback"></dd></div><div class="calc__k calc__k--big"><dt>TIR a 7 años</dt><dd class="mono" data-o="irr"></dd></div><div class="calc__k"><dt>Enterprise Value</dt><dd class="mono" data-o="ev"></dd></div><div class="calc__k"><dt>Margen operativo</dt><dd class="mono" data-o="margin"></dd></div><div class="calc__k"><dt>Caja libre al año</dt><dd class="mono" data-o="fcf"></dd></div><div class="calc__k"><dt>Recorte necesario para recuperar en 7 años</dt><dd class="mono" data-o="need"></dd></div></dl>
+    </div>
+    <div class="calc__track" aria-hidden="true"><i class="calc__fill"></i><span class="calc__mark"><em class="mono">objetivo: 7 años</em></span><span class="calc__ax mono"><b>0</b><b>5</b><b>10</b><b>15</b><b>20</b><b>25 años</b></span></div>
+    <p class="calc__note">Recuperación = Enterprise Value ÷ caja libre anual. TIR: se paga el Enterprise Value hoy; la caja libre pasa del año base al nuevo nivel en 2 años; el negocio se vende al cabo de 7 años por 12 veces su caja libre. Es ilustrativo, no el plan de Bending Spoons.</p>
+  </div>
+</section>
+<script src="../../assets/deal.js" defer></script>
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/teardown-ev-bridge.svg" alt="Del precio oficial de 500 M$ a un valor empresarial de 599 M$: el balance de Eventbrite muestra 441 M$ de caja, pero 300 M$ se deben a los organizadores." loading="eager"></div><figcaption>Del precio oficial de 500 M$ a un valor empresarial de 599 M$: el balance de Eventbrite muestra 441 M$ de caja, pero 300 M$ se deben a los organizadores.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/teardown-margins.svg" alt="Margen operativo con y sin remuneración en acciones, y margen de caja libre, de las tres empresas." loading="lazy"></div><figcaption>Margen operativo con y sin remuneración en acciones, y margen de caja libre, de las tres empresas.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/teardown-payback.svg" alt="Periodos de recuperación simulados, 2.000 ejecuciones por operación." loading="lazy"></div><figcaption>Periodos de recuperación simulados, 2.000 ejecuciones por operación.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/acquisition-teardown">Ver el código ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="subscription-growth-lab.html"><small>Siguiente proyecto</small><b style="view-transition-name:t-subscription-growth-lab">Laboratorio de crecimiento por suscripción</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, España</span></footer>
+<script src="../../assets/main.js"></script>
+</body>
+</html>

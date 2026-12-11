@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do quantum classifiers beat classical ones? | Sofía Muñiz Garzón</title>
+<meta name="description" content="No quantum edge on real data: 96.2% vs 97.6%.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Do quantum classifiers beat classical ones? | Sofía Muñiz Garzón">
+<meta property="og:description" content="No quantum edge on real data: 96.2% vs 97.6%.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/quantum-ml-benchmark.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/quantum-ml-benchmark.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Quantum & machine learning</p>
+  <h1 class="pg__title" style="view-transition-name:t-quantum-ml-benchmark">Do quantum classifiers beat classical ones?</h1>
+  <p class="pg__stack mono">Python · NumPy · scikit-learn</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="96.2" data-dec="1">96.2</span><small>%</small></div>
+    <div><p class="biglabel">accuracy of the best quantum kernel on 569 real tumours, against 97.6% for a classical RBF support vector machine (p = 0.13).</p><div class="chips"><span class="chip">15 test folds</span><span class="chip">same tuning for every model</span><span class="chip">corrected t-test</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">On real data, with equal tuning and honest statistics, does a quantum classifier beat a classical one?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">A batched state-vector simulator in NumPy, quantum kernels and a variational classifier written as scikit-learn estimators, so they go through the same pipeline, tuning and cross-validation as logistic regression, SVM, random forest and MLP. Models are compared with the corrected resampled t-test of Nadeau and Bengio, which does not overcount overlapping folds.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">No quantum model beat the best classical one on real data: 96.2% against 97.6%. A kernel with all entanglement removed did as well (96.7%). On synthetic data built from the quantum feature map the quantum kernel wins, 100% against 89.5%, which shows the benchmark can detect an advantage when one exists. The kernel values concentrate as qubits grow, and one kernel matrix at 10,000 shots would need 1.55 billion circuit runs.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">Exact simulation, so these are best-case results for the quantum models. One small, easy dataset where every model scores above 91%. The variational classifier was not tuned. The write-up also records a mistake: tuning on AUC picked models with a broken decision threshold, so I tuned on the metric I report.</p></section>
+  
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qml-concentration.svg" alt="Kernel values concentrate exponentially with qubit count unless the bandwidth is tuned." loading="eager"></div><figcaption>Kernel values concentrate exponentially with qubit count unless the bandwidth is tuned.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qml-shots.svg" alt="Accuracy against the number of shots per kernel entry." loading="lazy"></div><figcaption>Accuracy against the number of shots per kernel entry.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qml-barren.svg" alt="Gradient variance for the variational circuit: barren plateaus." loading="lazy"></div><figcaption>Gradient variance for the variational circuit: barren plateaus.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/quantum-ml-benchmark">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="quantum-option-pricing.html"><small>Next project</small><b style="view-transition-name:t-quantum-option-pricing">Option pricing with amplitude estimation</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

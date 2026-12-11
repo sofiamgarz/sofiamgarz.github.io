@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option pricing with amplitude estimation | Sofía Muñiz Garzón</title>
+<meta name="description" content="35–45× fewer oracle calls than Monte Carlo.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Option pricing with amplitude estimation | Sofía Muñiz Garzón">
+<meta property="og:description" content="35–45× fewer oracle calls than Monte Carlo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/quantum-option-pricing.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/quantum-option-pricing.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Quantum & machine learning</p>
+  <h1 class="pg__title" style="view-transition-name:t-quantum-option-pricing">Option pricing with amplitude estimation</h1>
+  <p class="pg__stack mono">Python · Qiskit · Aer</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="35" data-dec="0">35</span><small>–45×</small></div>
+    <div><p class="biglabel">fewer oracle calls than Monte Carlo for a one-cent pricing error, in noiseless simulation.</p><div class="chips"><span class="chip">3 estimators built from circuits</span><span class="chip">Grover search and counting</span><span class="chip">Aer noise model</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">Does quantum amplitude estimation deliver its square-root speed-up over Monte Carlo for pricing an option, and does that survive noise?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">Three estimators built from the circuit up (canonical QAE, maximum-likelihood and iterative), with Grover search and quantum counting from the same operator. They are benchmarked against Monte Carlo and Black-Scholes across 21 strikes, then rerun under depolarising noise with density-matrix simulation. A noise-aware maximum-likelihood fit adds one decay parameter.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">All three estimators reach the 1/N error rate, with fitted slopes of −1.0 against −0.5 for Monte Carlo, and price strikes from 60 to 150 within 6 cents of Black-Scholes. With a 0.3% two-qubit error, plain MLAE gets worse as circuits deepen (median error 6.45, against 0.016 without noise); fitting the noise brings it back to 0.08.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">European calls on one asset, 32-point grids, and depolarising noise only. Oracle calls are not seconds: a real advantage needs fault-tolerant machines, which published estimates put at thousands of logical qubits.</p></section>
+  
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qopt-convergence.svg" alt="Error against oracle calls: the quantum estimators fall at 1/N, Monte Carlo at 1/√N." loading="eager"></div><figcaption>Error against oracle calls: the quantum estimators fall at 1/N, Monte Carlo at 1/√N.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qopt-noise.svg" alt="What depolarising noise does to the oscillation and to plain and noise-aware MLAE." loading="lazy"></div><figcaption>What depolarising noise does to the oscillation and to plain and noise-aware MLAE.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/qopt-price.svg" alt="IQAE prices against Black-Scholes across strikes 60 to 150." loading="lazy"></div><figcaption>IQAE prices against Black-Scholes across strikes 60 to 150.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/quantum-option-pricing">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="rust-quantum-simulator.html"><small>Next project</small><b style="view-transition-name:t-rust-quantum-simulator">Quantum circuit simulator in Rust</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acquisition teardown | Sofía Muñiz Garzón</title>
+<meta name="description" content="Eventbrite cost $599M, not $500M.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Acquisition teardown | Sofía Muñiz Garzón">
+<meta property="og:description" content="Eventbrite cost $599M, not $500M.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/acquisition-teardown.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/acquisition-teardown.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Finance</p>
+  <h1 class="pg__title" style="view-transition-name:t-acquisition-teardown">Acquisition teardown</h1>
+  <p class="pg__stack mono">Python · SEC EDGAR · standard library only</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum">$<span data-to="599" data-dec="0">599</span><small>M</small></div>
+    <div><p class="biglabel">What Eventbrite really cost, against a $500M headline price. About $300M of its cash was owed to event creators.</p><div class="chips"><span class="chip">61 tests</span><span class="chip">0 runtime dependencies</span><span class="chip">CI on every push</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">What did Bending Spoons really pay for Brightcove, Vimeo and Eventbrite, how deep must the cost cuts be to earn that back, and which listed company looks like the next target?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">A pipeline from SEC 10-K filings to clean statements, an enterprise-value bridge, a closed-form solver for the cost cut that pays the price back, exact sensitivities, a 2,000-run Monte Carlo and a screen of about 3,800 US-listed companies. It uses only Python’s standard library, down to the charts and the IRR solver.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">Eventbrite cost $599.4M, about 20% above its $500M headline, because $300M of its cash belonged to event creators. Counting stock-based pay as a cost turns its “adjusted” +5.8% margin into −9.5%. A seven-year payback needs an equal cost cut of 59% at Vimeo and 52% at Eventbrite, and only about 2% of simulated Vimeo outcomes get there with moderate cuts.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">The cost-cut scenarios are my assumptions, not the buyer’s plans. It is a one-year snapshot with no working capital or per-customer price elasticity, and the market screen is a ranking, not a prediction.</p></section>
+  <section class="sec sec--try" data-reveal><div class="sec__l">Try it</div>
+  <div class="calc" data-calc>
+    <script type="application/json">{"lang": "en", "deals": [{"key": "vimeo", "name": "Vimeo", "year": 2024, "revenue": 417006000.0, "gross_profit": 326275000.0, "opex": 305846000.0, "addback": 0.0, "ev": 1054724000.0, "equity": 1380000000.0, "fcf_base": 56639000.0}, {"key": "brightcove", "name": "Brightcove", "year": 2023, "revenue": 201187000.0, "gross_profit": 123834000.0, "opex": 145168000.0, "addback": 3604000.0, "ev": 214385000.0, "equity": 233000000.0, "fcf_base": -11145000.0}, {"key": "eventbrite", "name": "Eventbrite", "year": 2024, "revenue": 325068000.0, "gross_profit": 226563000.0, "opex": 257356000.0, "addback": 8300000.0, "ev": 599403000.0, "equity": 500000000.0, "fcf_base": 27298000.0}], "t": {"label": "Try it", "intro": "Pick a deal and move the levers. It is the same model as in the repository: base-year 10-K figures, stock-based pay kept as a cost, 25% cash tax.", "cut": "Equal cut to R&D, sales & marketing and G&A", "rev": "Revenue change after the deal", "price": "Price paid for the equity", "headline": "headline", "base": "Base year", "revenue": "revenue", "ev": "Enterprise value", "margin": "Operating margin", "fcf": "Free cash flow a year", "payback": "Payback", "irr": "7-year IRR", "need": "Cut needed for a 7-year payback", "never": "never", "unreachable": "not reachable", "none": "none", "noirr": "no IRR", "years": "yrs", "target": "7-year target", "reset": "Reset", "note": "Payback = enterprise value ÷ yearly free cash flow. IRR: pay the enterprise value today; free cash flow moves from the base year to the new level over 2 years; the business is sold after 7 years at 12× its free cash flow. Illustrative, not Bending Spoons’ plan."}}</script>
+    <p class="calc__intro">Pick a deal and move the levers. It is the same model as in the repository: base-year 10-K figures, stock-based pay kept as a cost, 25% cash tax.</p>
+    <div class="calc__tabs" role="group"><button type="button" class="chip" data-deal="vimeo" aria-pressed="false">Vimeo</button><button type="button" class="chip" data-deal="brightcove" aria-pressed="false">Brightcove</button><button type="button" class="chip" data-deal="eventbrite" aria-pressed="false">Eventbrite</button><button type="button" class="calc__reset mono" data-reset>Reset</button></div>
+    <p class="calc__base mono" data-o="base"></p>
+    <div class="calc__grid">
+      <div class="calc__ctl"><label class="calc__s"><span class="calc__sl">Equal cut to R&D, sales & marketing and G&A<output class="mono" data-o="cut"></output></span><input type="range" name="cut" min="0" max="80" step="1" value="40"></label><label class="calc__s"><span class="calc__sl">Revenue change after the deal<output class="mono" data-o="rev"></output></span><input type="range" name="rev" min="-30" max="30" step="1" value="0"></label><label class="calc__s"><span class="calc__sl">Price paid for the equity<output class="mono" data-o="price"></output></span><input type="range" name="price" min="50" max="150" step="1" value="100"></label></div>
+      <dl class="calc__res"><div class="calc__k calc__k--big"><dt>Payback</dt><dd class="mono" data-o="payback"></dd></div><div class="calc__k calc__k--big"><dt>7-year IRR</dt><dd class="mono" data-o="irr"></dd></div><div class="calc__k"><dt>Enterprise value</dt><dd class="mono" data-o="ev"></dd></div><div class="calc__k"><dt>Operating margin</dt><dd class="mono" data-o="margin"></dd></div><div class="calc__k"><dt>Free cash flow a year</dt><dd class="mono" data-o="fcf"></dd></div><div class="calc__k"><dt>Cut needed for a 7-year payback</dt><dd class="mono" data-o="need"></dd></div></dl>
+    </div>
+    <div class="calc__track" aria-hidden="true"><i class="calc__fill"></i><span class="calc__mark"><em class="mono">7-year target</em></span><span class="calc__ax mono"><b>0</b><b>5</b><b>10</b><b>15</b><b>20</b><b>25 yrs</b></span></div>
+    <p class="calc__note">Payback = enterprise value ÷ yearly free cash flow. IRR: pay the enterprise value today; free cash flow moves from the base year to the new level over 2 years; the business is sold after 7 years at 12× its free cash flow. Illustrative, not Bending Spoons’ plan.</p>
+  </div>
+</section>
+<script src="../assets/deal.js" defer></script>
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/teardown-ev-bridge.svg" alt="From the $500M headline price to a $599M enterprise value: Eventbrite’s balance sheet shows $441M of cash, but $300M of it is owed to creators." loading="eager"></div><figcaption>From the $500M headline price to a $599M enterprise value: Eventbrite’s balance sheet shows $441M of cash, but $300M of it is owed to creators.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/teardown-margins.svg" alt="Operating margin with and without stock-based pay, and free-cash-flow margin, for the three companies." loading="lazy"></div><figcaption>Operating margin with and without stock-based pay, and free-cash-flow margin, for the three companies.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/teardown-payback.svg" alt="Simulated payback periods, 2,000 runs per deal." loading="lazy"></div><figcaption>Simulated payback periods, 2,000 runs per deal.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/acquisition-teardown">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="subscription-growth-lab.html"><small>Next project</small><b style="view-transition-name:t-subscription-growth-lab">Subscription growth lab</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

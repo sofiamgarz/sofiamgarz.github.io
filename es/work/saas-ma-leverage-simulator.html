@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de M&A y deuda para software por suscripción (SaaS) | Sofía Muñiz Garzón</title>
+<meta name="description" content="El 2,4 % de las operaciones simuladas incumple un covenant.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Simulador de M&A y deuda para software por suscripción (SaaS) | Sofía Muñiz Garzón">
+<meta property="og:description" content="El 2,4 % de las operaciones simuladas incumple un covenant.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="alternate" hreflang="en" href="../../work/saas-ma-leverage-simulator.html">
+<link rel="preload" href="../../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Destacados</a><a href="../projects.html">Todos los proyectos</a><a href="../about.html">Sobre mí</a></nav>
+    <a class="lang" href="../../work/saas-ma-leverage-simulator.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Contacto</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Destacados</a>
+  <p class="kicker mono" style="margin-top:34px">Finanzas</p>
+  <h1 class="pg__title" style="view-transition-name:t-saas-ma-leverage-simulator">Simulador de M&A y deuda para software por suscripción (SaaS)</h1>
+  <p class="pg__stack mono">Python · FastAPI · React · Docker</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="2.4" data-dec="1">2.4</span><small> %</small></div>
+    <div><p class="biglabel">de 500 operaciones simuladas incumplen un covenant de deuda en el preset de alto apalancamiento.</p><div class="chips"><span class="chip">3 presets de operación</span><span class="chip">500 trayectorias Monte Carlo cada uno</span><span class="chip">identidades contables verificadas</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">La pregunta</div><p class="sec__q">¿Puede sobrevivir una adquisición apalancada de empresas de software a la baja de clientes, a los cambios de precio y a las subidas de tipos?</p></section><section class="sec" data-reveal><div class="sec__l">El método</div><p class="sec__p">Modelo trimestral de cohortes de suscriptores (retención geométrica y de Weibull), con cambios de precios y costes tras la compra, un calendario de deuda Term Loan B con barrido de caja y una simulación Monte Carlo sobre abandono de clientes, subidas de precios, objetivos de costes y shocks del SOFR. Está diseñado para recibir los datos del comando de exportación del análisis de adquisiciones.</p></section><section class="sec" data-reveal><div class="sec__l">El resultado</div><p class="sec__p">En el caso base los tres arquetipos acaban con caja neta. Los incumplimientos solo aparecen en la adquisición muy apalancada: el 2,4 % de 500 trayectorias, con una TIR del 35,6 % en su caso base. Los otros dos escenarios no incumplen en ninguna trayectoria.</p></section><section class="sec" data-reveal><div class="sec__l">Los límites</div><p class="sec__p">Es un ejercicio con datos sintéticos: los arquetipos imitan operaciones europeas de software, pero no son empresas reales.</p></section>
+  
+  <div class="figs"><figure class="fig fig--dark" data-reveal><div class="plate"><img src="../../assets/img/saas-leverage.webp" alt="Ratio deuda neta/EBITDA en 500 simulaciones a 20 trimestres. En 12 se supera el límite del covenant (4,75×)." loading="eager"></div><figcaption>Ratio deuda neta/EBITDA en 500 simulaciones a 20 trimestres. En 12 se supera el límite del covenant (4,75×).</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/saas-ma-leverage-simulator">Ver el código ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="quantum-ml-benchmark.html"><small>Siguiente proyecto</small><b style="view-transition-name:t-quantum-ml-benchmark">¿Superan los clasificadores cuánticos a los clásicos?</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, España</span></footer>
+<script src="../../assets/main.js"></script>
+</body>
+</html>

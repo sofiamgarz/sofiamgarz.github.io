@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum lab | Sofía Muñiz Garzón</title>
+<meta name="description" content="Passes all 240 NIST test vectors.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Post-quantum lab | Sofía Muñiz Garzón">
+<meta property="og:description" content="Passes all 240 NIST test vectors.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/post-quantum-lab.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/post-quantum-lab.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Software engineering</p>
+  <h1 class="pg__title" style="view-transition-name:t-post-quantum-lab">Post-quantum lab</h1>
+  <p class="pg__stack mono">Python · Qiskit · OpenSSL interoperability</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="240" data-dec="0">240</span><small>/240</small></div>
+    <div><p class="biglabel">official NIST test vectors passed by an ML-KEM I wrote from the FIPS 203 standard.</p><div class="chips"><span class="chip">interoperates with OpenSSL 3.6</span><span class="chip">107 sites scanned</span><span class="chip">24 sourced qubit estimates</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">What does “quantum-safe” actually mean, and how close is the threat?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">ML-KEM (FIPS 203) in pure Python: the number-theoretic transform, sampling, compression and the Fujisaki–Okamoto transform. An LLL lattice attack on toy Learning With Errors, with a cost estimator for the real parameters. Shor’s algorithm for 15 and 21 on a simulator, with noise experiments and a sourced dataset of 24 qubit estimates from 21 papers. And a scanner that checks 107 major websites for post-quantum TLS.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">It passes all 240 NIST test vectors and interoperates with OpenSSL in both directions. The lattice attack recovers toy secrets up to n = 70, and my attack-cost estimate lands within one bit of the Kyber specification for all three parameter sets. In a scan on 4 December 2026, 77% of the 105 reachable sites negotiated the hybrid X25519MLKEM768 key exchange, and none used a post-quantum certificate.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">The ML-KEM code is for study: it is not constant-time and runs about 200× slower than OpenSSL. The Shor circuits use lookup-table multipliers that do not scale. The scan covers 107 hand-picked sites, from one place, on one day.</p></section>
+  
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/pq-lll.svg" alt="The lattice attack recovers the secret up to n = 70 and fails from n = 82." loading="eager"></div><figcaption>The lattice attack recovers the secret up to n = 70 and fails from n = 82.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/pq-coresvp.svg" alt="Attack-cost estimates for ML-KEM, against the Kyber specification." loading="lazy"></div><figcaption>Attack-cost estimates for ML-KEM, against the Kyber specification.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/pq-tls.svg" alt="Post-quantum key exchange in a scan of 107 websites." loading="lazy"></div><figcaption>Post-quantum key exchange in a scan of 107 websites.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/post-quantum-lab">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="acquisition-teardown.html"><small>Next project</small><b style="view-transition-name:t-acquisition-teardown">Acquisition teardown</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

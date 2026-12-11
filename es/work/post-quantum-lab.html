@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de criptografía poscuántica | Sofía Muñiz Garzón</title>
+<meta name="description" content="Supera los 240 vectores de prueba del NIST.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Laboratorio de criptografía poscuántica | Sofía Muñiz Garzón">
+<meta property="og:description" content="Supera los 240 vectores de prueba del NIST.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="alternate" hreflang="en" href="../../work/post-quantum-lab.html">
+<link rel="preload" href="../../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Destacados</a><a href="../projects.html">Todos los proyectos</a><a href="../about.html">Sobre mí</a></nav>
+    <a class="lang" href="../../work/post-quantum-lab.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Contacto</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Destacados</a>
+  <p class="kicker mono" style="margin-top:34px">Desarrollo de software</p>
+  <h1 class="pg__title" style="view-transition-name:t-post-quantum-lab">Laboratorio de criptografía poscuántica</h1>
+  <p class="pg__stack mono">Python · Qiskit · interoperabilidad con OpenSSL</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="240" data-dec="0">240</span><small>/240</small></div>
+    <div><p class="biglabel">vectores de prueba oficiales del NIST pasados por un ML-KEM que implementé desde el estándar FIPS 203.</p><div class="chips"><span class="chip">funciona con OpenSSL 3.6</span><span class="chip">107 webs analizadas</span><span class="chip">24 estimaciones de cúbits citadas</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">La pregunta</div><p class="sec__q">¿Qué significa realmente “a prueba de ordenadores cuánticos” y cómo de cerca está la amenaza?</p></section><section class="sec" data-reveal><div class="sec__l">El método</div><p class="sec__p">Implementé ML-KEM (FIPS 203) en Python puro: transformada teórico-numérica, muestreo, compresión y transformada de Fujisaki–Okamoto. Además, un ataque de retículos con LLL contra un Learning With Errors de juguete, con un estimador de coste para los parámetros reales; el algoritmo de Shor para 15 y 21 en un simulador, con experimentos de ruido y un conjunto de datos de 24 estimaciones de cúbits de 21 artículos, con sus fuentes; y un escáner que comprueba 107 sitios web importantes en busca de TLS poscuántico.</p></section><section class="sec" data-reveal><div class="sec__l">El resultado</div><p class="sec__p">Supera los 240 vectores de prueba del NIST e interopera con OpenSSL en ambos sentidos. El ataque de retículos recupera secretos de juguete hasta n = 70, y mi estimación del coste del ataque queda a menos de un bit de la especificación de Kyber en los tres conjuntos de parámetros. En un escaneo del 4 de diciembre de 2026, el 77 % de los 105 sitios accesibles negoció el intercambio de claves híbrido X25519MLKEM768 y ninguno usaba un certificado poscuántico.</p></section><section class="sec" data-reveal><div class="sec__l">Los límites</div><p class="sec__p">El código de ML-KEM está pensado para estudiar: no es de tiempo constante y va unas 200 veces más lento que OpenSSL. Los circuitos de Shor usan multiplicadores de tabla de consulta, que no escalan. El análisis cubre 107 sitios seleccionados a mano, medidos desde un solo punto y en un solo día.</p></section>
+  
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/pq-lll.svg" alt="El ataque de retículos recupera el secreto hasta n = 70 y deja de funcionar a partir de n = 82." loading="eager"></div><figcaption>El ataque de retículos recupera el secreto hasta n = 70 y deja de funcionar a partir de n = 82.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/pq-coresvp.svg" alt="Coste estimado del ataque a ML-KEM frente a la especificación de Kyber." loading="lazy"></div><figcaption>Coste estimado del ataque a ML-KEM frente a la especificación de Kyber.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../../assets/fig/pq-tls.svg" alt="Intercambio de claves poscuántico en 107 sitios web analizados." loading="lazy"></div><figcaption>Intercambio de claves poscuántico en 107 sitios web analizados.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/post-quantum-lab">Ver el código ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="acquisition-teardown.html"><small>Siguiente proyecto</small><b style="view-transition-name:t-acquisition-teardown">Análisis de adquisiciones</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, España</span></footer>
+<script src="../../assets/main.js"></script>
+</body>
+</html>

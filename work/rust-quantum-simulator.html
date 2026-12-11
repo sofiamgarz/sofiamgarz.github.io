@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum circuit simulator in Rust | Sofía Muñiz Garzón</title>
+<meta name="description" content="85 circuits match Qiskit, worst error 5.8×10⁻¹⁵.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Quantum circuit simulator in Rust | Sofía Muñiz Garzón">
+<meta property="og:description" content="85 circuits match Qiskit, worst error 5.8×10⁻¹⁵.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate" hreflang="es" href="../es/work/rust-quantum-simulator.html">
+<link rel="preload" href="../assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../index.html"><svg class="logo__mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="logo__int" d="M 35 16 C 32 10 25.5 11.5 24.5 21 L 20.5 79 C 19.5 88.5 13 90 10 84"/><path class="logo__mg" d="M 35 61 V 40 L 44.5 54 L 54 40 V 61"/><path class="logo__mg" d="M 87 44 C 85.4 41.2 82.6 40 79 40 C 73.4 40 69.8 44.2 69.8 50.5 C 69.8 56.8 73.4 61 79 61 C 83.8 61 87 58 87.4 53.5 V 51 H 80"/></g><circle class="logo__dot" cx="61.5" cy="50.5" r="3.6"/></svg><span>Sofía Muñiz Garzón</span></a>
+    <nav class="nav__links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../projects.html">All projects</a><a href="../about.html">About me</a></nav>
+    <a class="lang" href="../es/work/rust-quantum-simulator.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+    <a class="pill" href="mailto:sofiamg0614@gmail.com">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<article class="pg wrap">
+  <a class="crumb" href="../index.html#work"><span aria-hidden="true">←</span>Work</a>
+  <p class="kicker mono" style="margin-top:34px">Software engineering</p>
+  <h1 class="pg__title" style="view-transition-name:t-rust-quantum-simulator">Quantum circuit simulator in Rust</h1>
+  <p class="pg__stack mono">Rust · rayon · OpenQASM 2.0</p>
+  <div class="bigrow" data-reveal>
+    <div class="bignum"><span data-to="85" data-dec="0">85</span></div>
+    <div><p class="biglabel">circuits match Qiskit’s exact states. The worst infidelity is 5.8×10<sup>−15</sup>.</p><div class="chips"><span class="chip">34 tests</span><span class="chip">no unsafe code</span><span class="chip">1 dependency</span></div></div>
+  </div>
+  <section class="sec" data-reveal><div class="sec__l">The question</div><p class="sec__q">Can a quantum simulator that I wrote from scratch while learning Rust match Qiskit on correctness, and come close on speed?</p></section><section class="sec" data-reveal><div class="sec__l">What I built</div><p class="sec__p">An exact state-vector engine for circuits up to about 30 qubits, multithreaded with rayon; a stabilizer (CHP tableau) engine for Clifford circuits on thousands of qubits; a hand-written OpenQASM 2.0 parser with line-numbered errors; and a command-line tool. Every file is commented for someone new to Rust, and a guide walks through the code in order.</p></section><section class="sec" data-reveal><div class="sec__l">What I found</div><p class="sec__p">Final states match Qiskit on 85 circuits, with a worst infidelity of 5.8×10⁻¹⁵. On 24 qubits and a single thread it beats Qiskit Aer: 6.0 s against 7.6 s on a layered circuit and 3.2 s against 5.3 s on the quantum Fourier transform. A 2,000-qubit Clifford circuit with 20,000 gates takes 0.31 s against Aer’s 0.75 s. An assertion caught a subtle phase bug in the published stabilizer algorithm the first time the random-circuit test ran.</p></section><section class="sec" data-reveal><div class="sec__l">Where it stops</div><p class="sec__p">Benchmarks come from one 8-core Apple laptop. With all cores Aer is faster on the layered circuit (1.9 s against 2.4 s) because it fuses gates and mine does not yet. There are no noise models, and only a subset of OpenQASM 2 is supported.</p></section>
+  <section class="sec sec--try" data-reveal><div class="sec__l">Try it</div>
+  <div class="qsim" data-qsim>
+    <script type="application/json">{"lang": "en", "worker": "../assets/qsim-worker.js", "t": {"label": "Try it", "intro": "This is the simulator itself, compiled from Rust to WebAssembly and running in your browser. Pick an example or write your own OpenQASM 2.0.", "code": "OpenQASM 2.0 source", "shots": "Shots", "engine": "Engine", "auto": "Auto", "sv": "State vector", "stab": "Stabilizer", "run": "Run", "running": "Running…", "loading": "Loading the simulator…", "counts": "Most frequent outcomes", "distinct": "distinct outcomes", "amps": "Final state (non-zero amplitudes)", "stats": "{q} qubits · {g} gates · {engine} · {ms} ms", "e_parse": "Error in the code:", "e_notclifford": "This circuit has non-Clifford gates, so the stabilizer engine cannot run it. Use the state vector.", "e_toobig": "Too many qubits for this engine in the browser: up to 22 with the state vector and 5,000 with the stabilizer.", "e_empty": "Declare at least one qubit with qreg.", "e_load": "The simulator could not load in this browser.", "note": "Outcomes are sampled with a fixed seed, so the same circuit gives the same result. Auto picks the stabilizer engine for Clifford circuits above 12 qubits; in the browser the state vector stops at 22 qubits to stay within memory."}}</script>
+    <p class="calc__intro">This is the simulator itself, compiled from Rust to WebAssembly and running in your browser. Pick an example or write your own OpenQASM 2.0.</p>
+    <div class="calc__tabs" role="group"><button type="button" class="chip" data-preset="bell" aria-pressed="false">Bell pair</button><button type="button" class="chip" data-preset="ghz" aria-pressed="false">GHZ, 5 qubits</button><button type="button" class="chip" data-preset="teleport" aria-pressed="false">Teleportation</button><button type="button" class="chip" data-preset="grover" aria-pressed="false">Grover, 2 qubits</button><button type="button" class="chip" data-preset="ghz1000" aria-pressed="false">GHZ, 1,000 qubits</button></div>
+    <label class="qsim__code"><span class="mono">OpenQASM 2.0 source</span><textarea spellcheck="false" autocapitalize="off" autocomplete="off" rows="10"></textarea></label>
+    <div class="qsim__bar-row">
+      <label class="qsim__sel mono">Shots<select name="shots"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000">100,000</option></select></label>
+      <label class="qsim__sel mono">Engine<select name="mode"><option value="0">Auto</option><option value="1">State vector</option><option value="2">Stabilizer</option></select></label>
+      <button type="button" class="pill" data-run disabled>Run</button>
+      <span class="qsim__stats mono" aria-live="polite"></span>
+    </div>
+    <div class="qsim__out" aria-live="polite"></div>
+    <p class="calc__note">Outcomes are sampled with a fixed seed, so the same circuit gives the same result. Auto picks the stabilizer engine for Clifford circuits above 12 qubits; in the browser the state vector stops at 22 qubits to stay within memory.</p>
+  </div>
+</section>
+<script src="../assets/qsim.js" defer></script>
+  <div class="figs"><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/rust-speed.svg" alt="State-vector speed against Qiskit Aer on the same circuits and machine." loading="eager"></div><figcaption>State-vector speed against Qiskit Aer on the same circuits and machine.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/rust-stabilizer.svg" alt="Stabilizer engine on Clifford circuits, up to 2,000 qubits." loading="lazy"></div><figcaption>Stabilizer engine on Clifford circuits, up to 2,000 qubits.</figcaption></figure><figure class="fig" data-reveal><div class="plate"><img src="../assets/fig/rust-memory.svg" alt="Why state vectors stop scaling: memory doubles with every qubit." loading="lazy"></div><figcaption>Why state vectors stop scaling: memory doubles with every qubit.</figcaption></figure></div>
+  <div class="actions" data-reveal>
+    <a class="pill pill--lg" href="https://github.com/sofiamgarz/rust-quantum-simulator">Read the code ↗</a>
+  </div>
+</article>
+<a class="next wrap" href="post-quantum-lab.html"><small>Next project</small><b style="view-transition-name:t-post-quantum-lab">Post-quantum lab</b></a>
+</main>
+<footer class="footer wrap mono"><span>© 2026 Sofía Muñiz Garzón</span><span>Madrid, Spain</span></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
