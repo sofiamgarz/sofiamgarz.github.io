@@ -53,7 +53,9 @@
   }
 
   fetch(cfg.dataUrl).then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); }).then(function (D) {
-    initPrices(D); initMC(D); initBenchmark(D); initNLP(D);
+    [initPrices, initMC, initBenchmark, initNLP].forEach(function (fn) {
+      try { fn(D); } catch (e) { /* one widget failing must not blank the others */ }
+    });
   }).catch(function () {
     root.querySelectorAll('.qme__fallback').forEach(function (el) { el.style.display = ''; });
   });
@@ -113,8 +115,8 @@
         return '<span class="qme__lg"><i style="background:' + COLORS[tk] + '"></i>' + tk + ' ' + (mode === 'norm' ? Math.round(last) : fmt(last, 0) + '%') + '</span>';
       }).join('');
     }
-    var t; var ro = new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); });
-    ro.observe(cv); draw();
+    var t; var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }) : null;
+    if (ro) ro.observe(cv); draw();
   }
 
   /* ---------- 2. Monte Carlo volatility simulator ---------- */
@@ -187,8 +189,8 @@
       });
     });
     [horEl, volEl].forEach(function (el) { el.addEventListener('input', run); });
-    var t; var ro = new ResizeObserver(function () { clearTimeout(t); t = setTimeout(run, 200); });
-    ro.observe(cv); run();
+    var t; var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () { clearTimeout(t); t = setTimeout(run, 200); }) : null;
+    if (ro) ro.observe(cv); run();
   }
 
   /* ---------- 3. Anti-overfitting benchmark explorer ---------- */
@@ -241,8 +243,8 @@
         draw();
       });
     });
-    var t; var ro = new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); });
-    ro.observe(cv); draw();
+    var t; var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }) : null;
+    if (ro) ro.observe(cv); draw();
   }
 
   /* ---------- 4. Live headline NLP scorer ---------- */

@@ -43,8 +43,16 @@
         $$('[data-to]', e.target).forEach(countUp);
         io.unobserve(e.target);
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(el => io.observe(el));
+    /* safety net: nothing may stay invisible if the observer never fires */
+    setTimeout(() => {
+      io.disconnect();
+      targets.forEach(el => {
+        if (!el.classList.contains('in')) { el.classList.add('in'); $$('[data-to]', el).forEach(countUp); }
+      });
+      if (photo) photo.classList.add('in');
+    }, 3000);
     /* clip-path hides the element from IntersectionObserver, so watch its wrapper */
     if (photo) {
       const po = new IntersectionObserver((en) => { if (en[0].isIntersecting) { photo.classList.add('in'); po.disconnect(); } }, { threshold: 0.2 });
