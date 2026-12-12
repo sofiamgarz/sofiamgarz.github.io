@@ -43,7 +43,7 @@
         $$('[data-to]', e.target).forEach(countUp);
         io.unobserve(e.target);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(el => io.observe(el));
     /* clip-path hides the element from IntersectionObserver, so watch its wrapper */
     if (photo) {
